@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Project } from '../data/portfolio'
+import type { Project } from '~/types/portfolio';
 
 const props = defineProps<{ project: Project }>()
 defineEmits<{ open: [] }>()
