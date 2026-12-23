@@ -13,7 +13,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Edit the profile, project case studies, contact links and photo captions in `app/data/portfolio.ts`. The game boards are in `app/data/puzzles.ts`. Put public images in `public/images/` and the downloadable résumé in `public/resume.pdf`.
+Edit the profile, project case studies, contact links and photo captions in `app/data/portfolio.ts`. Put public images in `public/images/` and the downloadable résumé in `public/resume.pdf`.
 
 ## Build and publish
 

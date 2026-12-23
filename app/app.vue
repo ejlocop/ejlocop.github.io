@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { portfolio, type Project } from './data/portfolio'
-import HeroAssembly from './components/HeroAssembly.vue'
+import HeroLandscape from './components/HeroLandscape.vue'
 
 const selectedProject = ref<Project | null>(null)
 const projectDialog = ref<HTMLDialogElement>()
@@ -49,17 +49,20 @@ function onBackdropClick(event: MouseEvent) {
     </header>
 
     <main id="main">
-      <section class="hero shell" aria-labelledby="hero-title">
-        <div class="hero-meta"><p><span class="status-dot" /> {{ portfolio.availability }}</p><span class="edition">Personal portfolio / {{ year }}</span></div>
-        <div class="hero-layout">
-          <div class="hero-copy">
-            <h1 id="hero-title">{{ portfolio.headline[0] }}<br><em>{{ portfolio.headline[1] }}</em></h1>
-            <p class="intro">{{ portfolio.intro }}</p>
-            <a class="text-link" href="#contact">{{ portfolio.consultationLink }} <span aria-hidden="true">↙</span></a>
+      <section class="hero" aria-labelledby="hero-title">
+        <HeroLandscape />
+        <div class="shell">
+          <div class="hero-meta"><p><span class="status-dot" /> {{ portfolio.availability }}</p><span class="edition">Personal portfolio / {{ year }}</span></div>
+          <div class="hero-layout">
+            <div class="hero-copy">
+              <h1 id="hero-title">{{ portfolio.headline[0] }}<br><em>{{ portfolio.headline[1] }}</em></h1>
+              <p class="intro">{{ portfolio.intro }}</p>
+              <a class="text-link" href="#contact">{{ portfolio.consultationLink }} <span aria-hidden="true">↙</span></a>
+            </div>
+            <SoftwareAssembly />
           </div>
-          <HeroAssembly />
+          <div class="hero-bottom"><span>Selected client work</span><a href="#work" aria-label="Scroll to selected work">Scroll to explore <span aria-hidden="true">↓</span></a></div>
         </div>
-        <div class="hero-bottom"><span>Selected client work</span><a href="#work" aria-label="Scroll to selected work">Scroll to explore <span aria-hidden="true">↓</span></a></div>
       </section>
 
       <section id="work" class="work-section shell" aria-labelledby="work-title">
