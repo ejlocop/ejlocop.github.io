@@ -61,7 +61,7 @@ export const portfolio = {
       { id: '#1050', owner: 'Alex', status: 'Shipped' },
     ],
   },
-  workHeading: ['What we built', 'and why.'],
+  workHeading: ['What I built', 'and why.'],
   workIntro: 'Explore the challenge, the decisions behind the work, and what changed for the people using it.',
   contactHeading: ['Where are you', 'getting stuck?'],
   contactPrompt: 'Tell me what your team is trying to do and what’s slowing you down. A few lines are enough.',
