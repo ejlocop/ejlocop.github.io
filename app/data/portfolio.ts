@@ -16,6 +16,21 @@ export interface Project {
   draft?: boolean
 }
 
+export interface AboutPhoto {
+  src: string
+  alt: string
+  caption: string
+  draft?: boolean
+}
+
+export interface Experience {
+  company: string
+  role: string
+  period: string
+  description: string
+  draft?: boolean
+}
+
 const email = 'ejlocop@gmail.com'
 const mobile = '+63 906 352 1875'
 const phoneNumber = mobile.replaceAll(' ', '')
@@ -36,7 +51,7 @@ export const portfolio = {
   gameInvitation: 'Up for a quick puzzle while you look around?',
   intro: 'I’m Eric Locop, a software engineer and consultant with 12+ years in engineering. I help businesses find where work gets stuck, weigh their options, and build the tools their teams need.',
   consultationLink: 'Discuss your project',
-  workHeading: ['How I’ve helped', 'client teams.'],
+  workHeading: ['What we built', 'and why.'],
   workIntro: 'Explore the challenge, the decisions behind the work, and what changed for the people using it.',
   contactHeading: ['Where are you', 'getting stuck?'],
   contactPrompt: 'Tell me what your team is trying to do and what’s slowing you down. A few lines are enough.',
@@ -46,13 +61,12 @@ export const portfolio = {
     { src: '/images/about/3.webp', alt: 'Two players wearing medals at the tournament awards ceremony', caption: 'Second place awarding' },
     { src: '/images/about/4.webp', alt: 'Motorcycle ride with my girlfriend', caption: 'Gabaldon, Aurora ride' },
     { src: '/images/about/5.webp', alt: 'Motorcycle ride with my girlfriend', caption: 'Gabaldon, Aurora ride with my GF' },
-  ] as { src: string; alt: string; caption: string; draft?: boolean }[],
+  ] as AboutPhoto[],
   about: [
     'When someone asks me for a new feature, I like to ask, “What would make a busy day easier for you and your team?” Sometimes the answer is a change to a tool they already use. Other times, it’s worth building something new.',
     'My partner and I opened a small food store in 2026. I mostly manage the store myself alongside my freelance development and consulting work. I’ve seen how a small change can save time when you repeat the same task dozens of times a day.',
-    'At GScale Media, I worked with the people who relied on our CRM every day to decide which changes mattered most. I led the team that delivered those changes and wrote code alongside them.',
-    'I started out building Android apps and business systems. I’ve spent over eight years working remotely with teams in Australia and the United States. My work spans healthcare, education, e-commerce, and logistics, with PHP, Laravel, Vue.js, and JavaScript at the core of my practice.',
-    'I earned my degree in Computer Science from the University of Caloocan City in 2014.',
+    'I got my start building Android apps and business systems in 2014, the same year I earned my Computer Science degree from the University of Caloocan City. Since then, I’ve spent over eight years working remotely with teams in Australia and the United States. Together, we’ve built software for healthcare, education, e-commerce, and logistics, mostly using PHP, Laravel, JavaScript, and Vue.js.',
+    'As I moved into technical leadership, I started helping teams set priorities. At GScale Media, that meant working with the people who used our CRM every day to figure out which changes would make the biggest difference. I led the development team and wrote code alongside them.',
     'I spend a lot of my day at a desk, so I make time for badminton to stay active. A friend and I even took second place in a tournament. I’m still pretty proud of that one. I also love going for rides on my motorcycle with my girlfriend. When I’m back at my desk and the code editor’s closed, you might find me playing Dota 2.',
   ],
 
@@ -111,12 +125,7 @@ export const portfolio = {
       period: 'Oct 2014 – Jan 2015',
       description: 'Developed Android applications, including an interactive object-catching game and a food application centered on visual content. Gained hands-on experience in mobile application development and interactive user experiences.',
     },
-  ] as {
-    company: string
-    role: string
-    period: string
-    description: string
-  }[],
+  ] as Experience[],
 
   projects: [
     {

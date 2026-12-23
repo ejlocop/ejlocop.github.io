@@ -74,7 +74,8 @@ function onBackdropClick(event: MouseEvent) {
             <h2 id="about-title">The person<br><em>in the process.</em></h2>
             <AboutGallery />
           </div>
-          <div class="about-copy"><p v-for="paragraph in portfolio.about" :key="paragraph">{{ paragraph }}</p><div class="capabilities"><h3>How I can help</h3><ul><li v-for="(skill, index) in portfolio.capabilities" :key="skill"><span>{{ String(index + 1).padStart(2, '0') }}</span>{{ skill }}</li></ul></div><a v-if="portfolio.resumeUrl" class="text-link" :href="portfolio.resumeUrl" target="_blank" rel="noopener noreferrer">View my résumé <span aria-hidden="true">↗</span></a></div>
+          <div class="about-copy"><p v-for="paragraph in portfolio.about" :key="paragraph">{{ paragraph }}</p><div class="capabilities"><h3>How I can help</h3><ul><li v-for="(skill, index) in portfolio.capabilities" :key="skill"><span>{{ String(index + 1).padStart(2, '0') }}</span>{{ skill }}</li></ul></div></div>
+          <a v-if="portfolio.resumeUrl" class="text-link" :href="portfolio.resumeUrl" target="_blank" rel="noopener noreferrer">View my résumé <span aria-hidden="true">↗</span></a>
         </div>
       </section>
 
