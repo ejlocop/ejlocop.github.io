@@ -2,7 +2,7 @@
 
 [View the portfolio](https://ejlocop.github.io/) · [Nuxt source](https://github.com/ejlocop/ejlocop.github.io/tree/main)
 
-The `main` branch contains the Nuxt 4, Vue 3 and TypeScript project. GitHub Pages serves the generated static site from the root of `master`. Clone with `git clone -b main https://github.com/ejlocop/ejlocop.github.io.git` to work on the source.
+The portfolio uses Nuxt 4, Vue 3 and TypeScript. GitHub Actions builds and publishes the site from `main`.
 
 ## Development
 
@@ -23,4 +23,4 @@ pnpm build
 pnpm generate
 ```
 
-Review `.output/public/` before publishing. Commit and push source changes to `main`. Publish the contents of `.output/public/` as a new commit on `master`, including the empty `.nojekyll` file so GitHub Pages serves Nuxt’s underscore-prefixed assets. Pushing to `main` alone does not deploy the site.
+Push source changes to `main` to publish. The [Publish portfolio workflow](https://github.com/ejlocop/ejlocop.github.io/actions/workflows/pages.yml) checks types, generates the static files in `.output/public/`, and deploys them to GitHub Pages. You can also run the workflow manually from the Actions tab.
