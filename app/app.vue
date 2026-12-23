@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { portfolio, type Project } from './data/portfolio'
+import { portfolio } from './data/portfolio'
 import HeroLandscape from './components/HeroLandscape.vue'
+import type { Project } from './types/portfolio.ts'
 
 const selectedProject = ref<Project | null>(null)
 const projectDialog = ref<HTMLDialogElement>()
