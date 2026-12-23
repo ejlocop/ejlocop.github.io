@@ -1,35 +1,5 @@
-export interface Project {
-  id: string
-  title: string
-  category: string
-  year: string
-  summary: string
-  role: string
-  challenge: string
-  approach: string
-  outcome: string
-  tags: string[]
-  techStack: string[]
-  demoUrl?: string
-  href?: string
-  images: { src: string; alt: string; label: string }[]
-  draft?: boolean
-}
+import type { AboutPhoto, Experience, Project } from "~/types/portfolio"
 
-export interface AboutPhoto {
-  src: string
-  alt: string
-  caption: string
-  draft?: boolean
-}
-
-export interface Experience {
-  company: string
-  role: string
-  period: string
-  description: string
-  draft?: boolean
-}
 
 const email = 'ejlocop@gmail.com'
 const mobile = '+63 906 352 1875'
@@ -132,7 +102,7 @@ export const portfolio = {
     {
       company: 'Brewedlabs Inc.',
       role: 'Android App Developer',
-      period: 'Oct 2014 – Jan 2015',
+      period: 'Jun 2014 – Aug 2014',
       description: 'Developed Android applications, including an interactive object-catching game and a food application centered on visual content. Gained hands-on experience in mobile application development and interactive user experiences.',
     },
   ] as Experience[],
