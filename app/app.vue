@@ -6,6 +6,32 @@ import type { Project } from './types/portfolio.ts'
 const selectedProject = ref<Project | null>(null)
 const projectDialog = ref<HTMLDialogElement>()
 const year = new Date().getFullYear()
+const lightTheme = ref(false)
+
+// Restore the palette before first paint, including on statically generated pages.
+useHead({
+  script: [{
+    innerHTML: `try {
+      if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light'
+    } catch {}`,
+  }],
+  meta: [{ name: 'theme-color', content: () => lightTheme.value ? '#f6f4ed' : '#151b1c' }],
+})
+
+onMounted(() => {
+  lightTheme.value = document.documentElement.dataset.theme === 'light'
+})
+
+function toggleTheme() {
+  lightTheme.value = !lightTheme.value
+  const theme = lightTheme.value ? 'light' : 'dark'
+  document.documentElement.dataset.theme = theme
+  try {
+    localStorage.setItem('portfolio-theme', theme)
+  } catch {
+    // The switch still works when browser storage is disabled.
+  }
+}
 
 useSeoMeta({
   title: `${portfolio.name} — ${portfolio.role}`,
@@ -46,12 +72,22 @@ function onBackdropClick(event: MouseEvent) {
         <a href="#work">Work <span>{{ String(portfolio.projects.length).padStart(2, '0') }}</span></a>
         <a href="#about">About</a>
         <a class="contact-nav" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" type="button" aria-label="Light theme" :aria-pressed="lightTheme"
+          :title="lightTheme ? 'Switch to dark theme' : 'Switch to light theme'" @click="toggleTheme">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path v-if="lightTheme" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
+            <g v-else>
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+            </g>
+          </svg>
+        </button>
       </nav>
     </header>
 
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
-        <HeroLandscape />
+        <HeroLandscape :light-theme="lightTheme" />
         <div class="shell">
           <div class="hero-meta"><p><span class="status-dot" /> {{ portfolio.availability }}</p><span class="edition">Personal portfolio / {{ year }}</span></div>
           <div class="hero-layout">

@@ -90,6 +90,13 @@ const paused = ref(false)
   --surface: #fffdf7;
 }
 .stage {
+  /* Keep the paper mockup legible against either page background. */
+  --paper: #f6f4ed;
+  --ink: #182625;
+  --muted: #52605e;
+  --line: #c9d0c9;
+  --accent: #00695e;
+  color: var(--ink);
   position: relative;
   height: 88cqw;
   perspective: 220cqw;
@@ -186,7 +193,7 @@ aside svg:not(:first-child) { fill: none; stroke: currentColor; stroke-width: 1.
 .line { stroke-dasharray: 1; animation: trace var(--loop) }
 .area { animation: shade var(--loop) }
 .panel.alerts {
-  background: linear-gradient(130deg, #d66542, var(--accent));
+  background: linear-gradient(130deg, #238477, var(--accent));
   color: white;
   border-color: #ffdfcc80;
   animation-name: alerts;
@@ -235,11 +242,11 @@ aside svg:not(:first-child) { fill: none; stroke: currentColor; stroke-width: 1.
   top: 3cqw;
   right: 3cqw;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 20%, #ec9170, #af4028 65%);
+  background: radial-gradient(circle at 35% 20%, #73cfbb, var(--accent) 65%);
   box-shadow: 0 .5cqw .7cqw #65271240;
 }
 .note span { font-size: 2.6cqw; color: var(--accent); letter-spacing: .2em }
-.note em { font-size: 6.3cqw; line-height: 1; letter-spacing: -.12cqw }
+.note em { font-size: 4.8cqw; line-height: 1.1; letter-spacing: -.12cqw }
 .note-0 { top: 6%; left: 5%; --angle: -8deg; --tx: 15%; --ty: 45% }
 .note-1 { top: 30%; right: 2%; --angle: 8deg; --tx: 4%; --ty: -18% }
 .note-2 { top: 59%; left: 13%; --angle: -4deg; --tx: 28%; --ty: -11% }
@@ -258,7 +265,7 @@ aside svg:not(:first-child) { fill: none; stroke: currentColor; stroke-width: 1.
 .labels span:nth-child(2) { animation-name: planning }
 .labels span:nth-child(3) { animation-name: development }
 .labels span:nth-child(4) { animation-name: delivery }
-.track { flex: 1; height: 2px; background: #ccc6b9 }
+.track { flex: 1; height: 2px; background: var(--line) }
 .track i { display: block; height: 100%; background: var(--accent); transform-origin: left; animation: progress 15s linear infinite }
 .timeline button {
   display: grid;
@@ -267,7 +274,7 @@ aside svg:not(:first-child) { fill: none; stroke: currentColor; stroke-width: 1.
   height: 38px;
   border-radius: 50%;
   background: var(--paper);
-  border: 1px solid #bcb8ab;
+  border: 1px solid var(--line);
 }
 .timeline button:hover { color: var(--accent); border-color: currentColor }
 .paused * { animation-play-state: paused !important }

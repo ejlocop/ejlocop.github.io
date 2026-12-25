@@ -86,7 +86,7 @@ function endSwipe(event: TouchEvent) {
   font-size: 12px;
   font-weight: 550;
 }
-.project-cover { border: 1px solid var(--line); background: #faf9f4 }
+.project-cover { border: 1px solid var(--line); background: var(--panel) }
 button { padding: 0; background: transparent }
 .preview { display: block; width: 100%; overflow: hidden; touch-action: pan-y pinch-zoom }
 .preview img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; animation: reveal .25s ease-out }

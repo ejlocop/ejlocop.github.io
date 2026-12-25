@@ -43,7 +43,7 @@ function swipe(event: TouchEvent) {
   width: min(95%, 420px);
   margin: 38px 0 0 5px;
   padding: 12px 12px 5px;
-  background: #fffcf4;
+  background: var(--panel);
   transform: rotate(-2deg);
   box-shadow: 0 1px 3px #26241a20, 0 12px 22px -12px #26241a45;
 }

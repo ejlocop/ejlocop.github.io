@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const props = defineProps<{ lightTheme: boolean }>()
 const canvas = ref<HTMLCanvasElement>()
 let dispose: (() => void) | undefined
 
@@ -28,8 +29,7 @@ onMounted(() => {
   const terrain = createTerrain()
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   const style = getComputedStyle(surface)
-  const paper = style.getPropertyValue('--paper')
-  const accent = style.getPropertyValue('--accent')
+  watch(() => props.lightTheme, schedule)
   let width = 0
   let height = 0
   let x = 0
@@ -46,7 +46,8 @@ onMounted(() => {
     const range = mobile ? Math.min(height, 245) : height
     const center = mobile ? .62 : .76
     ctx.clearRect(0, 0, width, height)
-    ctx.strokeStyle = accent
+    const paper = style.getPropertyValue('--paper')
+    ctx.strokeStyle = style.getPropertyValue('--accent')
     ctx.lineWidth = .85
     ctx.lineJoin = 'round'
 

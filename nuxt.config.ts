@@ -9,7 +9,6 @@ export default defineNuxtConfig({
       htmlAttrs: { lang: 'en' },
       script: process.env.NODE_ENV === 'production' ? [
         { async: true, src: 'https://www.googletagmanager.com/gtm.js?id=GTM-M5WBST2Q' },
-        // GA4 is installed directly. Keep it out of the GTM container to avoid duplicate events.
         { async: true, src: `https://www.googletagmanager.com/gtag/js?id=${measurementId}` },
         {
           innerHTML: `
@@ -23,7 +22,6 @@ export default defineNuxtConfig({
           `,
         },
       ] : [],
-      meta: [{ name: 'theme-color', content: '#f3f1e9' }],
       link: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],
     },
   },
